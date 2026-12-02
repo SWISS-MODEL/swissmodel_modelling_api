@@ -23,6 +23,13 @@ def test_defastarise_sequences_2_0_0_behaviour():
     assert w._defastarise_sequences([">sp|P1 desc MKV"]) == ["descMKV"]
 
 
+def test_defastarise_sequences_drops_header_without_space():
+    # header and sequence can not be told apart, nothing of it is a sequence
+    assert w._defastarise_sequences(["__gt__seq1MKV"]) == [""]
+    assert w._defastarise_sequences([">seq1MKV"]) == [""]
+    assert w._defastarise_sequences(["__gt__seq1"]) == [""]
+
+
 def test_read_fasta_records(tmp_path):
     fas = tmp_path / "a.fas"
     fas.write_text(">t1 desc\nMK V\nLL\n\n>t2\nGG\n>t3\n")

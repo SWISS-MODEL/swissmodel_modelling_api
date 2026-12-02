@@ -108,12 +108,27 @@ def test_valid_input_reaches_token_check(argv, files, monkeypatch, capsys):
             "No target sequence given",
         ),
         (
+            ["single", "automodel", "{out}", "__gt__seq1MKV"],
+            "No target sequence given",
+        ),
+        (
             [
                 "single",
                 "alignment",
                 "{out}",
                 "--target-sequence=KS",
                 "--template-sequence=__gt__x ",
+                *ALIGNMENT_OPTS,
+            ],
+            "No template sequence given",
+        ),
+        (
+            [
+                "single",
+                "alignment",
+                "{out}",
+                "--target-sequence=KS",
+                f"--template-sequence=__gt__1crn{CRN_TPL}",
                 *ALIGNMENT_OPTS,
             ],
             "No template sequence given",
